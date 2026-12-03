@@ -1,9 +1,73 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase, Award, GraduationCap } from 'lucide-react';
+import { animate, irregular } from 'animejs';
 import SectionTitle from './SectionTitle';
 
 export default function About() {
+  const statsContainerRef = useRef(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    if (!statsContainerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimated.current) {
+            hasAnimated.current = true;
+
+            // Box 1: ease irregular(10, 0.5)
+            animate('.stat-box-1', {
+              y: [45, 0],
+              opacity: [0, 1],
+              scale: [0.85, 1],
+              rotate: [-4, 0],
+              duration: 1800,
+              ease: irregular(10, 0.5),
+            });
+
+            // Box 2: ease irregular(10, 1)
+            animate('.stat-box-2', {
+              y: [45, 0],
+              opacity: [0, 1],
+              scale: [0.85, 1],
+              rotate: [5, 0],
+              duration: 1900,
+              delay: 150,
+              ease: irregular(10, 1),
+            });
+
+            // Box 3: ease irregular(10, 2)
+            animate('.stat-box-3', {
+              y: [45, 0],
+              opacity: [0, 1],
+              scale: [0.85, 1],
+              rotate: [-6, 0],
+              duration: 2000,
+              delay: 300,
+              ease: irregular(10, 2),
+            });
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(statsContainerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Replay irregular bounce when clicked or hovered
+  const handleBoxInteraction = (selector, randomness) => {
+    animate(selector, {
+      scale: [1, 1.08, 1],
+      rotate: [0, -4, 4, 0],
+      duration: 900,
+      ease: irregular(10, randomness),
+    });
+  };
+
   return (
     <section className="section" id="about">
       <div className="bd-container">
@@ -73,9 +137,15 @@ export default function About() {
               Beyond tech, I have mentored peers, taught problem-solving to students, and led coding sessions & sports community initiatives. Always eager to learn, build, and collaborate!
             </p>
 
-            {/* Metric Highlights */}
-            <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+            {/* Metric Highlights with Anime.js Irregular Easing */}
+            <div
+              ref={statsContainerRef}
+              style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}
+            >
+              {/* Box 1: irregular(10, 0.5) */}
               <div
+                className="stat-box-1"
+                onClick={() => handleBoxInteraction('.stat-box-1', 0.5)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -86,7 +156,11 @@ export default function About() {
                   border: '1px solid var(--glass-border)',
                   borderRadius: '16px',
                   boxShadow: '0 6px 18px rgba(140, 122, 107, 0.1)',
+                  cursor: 'pointer',
+                  opacity: 0, // initially hidden, revealed by animejs
+                  transformOrigin: 'center center',
                 }}
+                title="Click for irregular bounce!"
               >
                 <div style={{ color: 'var(--first-color)' }}>
                   <Briefcase size={24} />
@@ -97,7 +171,10 @@ export default function About() {
                 </div>
               </div>
 
+              {/* Box 2: irregular(10, 1) */}
               <div
+                className="stat-box-2"
+                onClick={() => handleBoxInteraction('.stat-box-2', 1)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -108,7 +185,11 @@ export default function About() {
                   border: '1px solid var(--glass-border)',
                   borderRadius: '16px',
                   boxShadow: '0 6px 18px rgba(140, 122, 107, 0.1)',
+                  cursor: 'pointer',
+                  opacity: 0,
+                  transformOrigin: 'center center',
                 }}
+                title="Click for irregular bounce!"
               >
                 <div style={{ color: 'var(--first-color)' }}>
                   <Award size={24} />
@@ -119,7 +200,10 @@ export default function About() {
                 </div>
               </div>
 
+              {/* Box 3: irregular(10, 2) */}
               <div
+                className="stat-box-3"
+                onClick={() => handleBoxInteraction('.stat-box-3', 2)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -130,7 +214,11 @@ export default function About() {
                   border: '1px solid var(--glass-border)',
                   borderRadius: '16px',
                   boxShadow: '0 6px 18px rgba(140, 122, 107, 0.1)',
+                  cursor: 'pointer',
+                  opacity: 0,
+                  transformOrigin: 'center center',
                 }}
+                title="Click for irregular bounce!"
               >
                 <div style={{ color: 'var(--first-color)' }}>
                   <GraduationCap size={24} />
