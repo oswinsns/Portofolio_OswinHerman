@@ -7,7 +7,7 @@ const projects = [
   {
     title: 'E-commerce Platform',
     description: 'Full-stack e-commerce solution with inventory management, RESTful microservices, and an administrative analytics dashboard.',
-    image: '/Screenshot 2025-09-14 131428.png',
+    image: '/Screenshot 2026-12-14 114112.png',
     badges: ['GoLang', 'GORM', 'Gin', 'HTML', 'CSS', 'PostgreSQL'],
     codeUrl: 'https://github.com/oswinsns/ProjectEcommerceGolang_BNCC',
     demoUrl: '#',
